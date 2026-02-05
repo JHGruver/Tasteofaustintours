@@ -1,0 +1,50 @@
+// ===========================================
+// Theme Color System
+// ===========================================
+// This file generates CSS custom properties from SASS maps
+// Each theme defines its own color palette that maps to these variables
+
+// Color function to use theme colors
+@function theme-color($name) {
+  @return var(--color-#{$name});
+}
+
+// Generate CSS variables from a color map
+@mixin generate-color-vars($colors) {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+}
+
+// Base color variable names that all themes must define:
+// --color-primary          Main brand color
+// --color-primary-light    Lighter variant of primary
+// --color-primary-dark     Darker variant of primary
+// --color-secondary        Secondary brand color
+// --color-secondary-light  Lighter variant of secondary
+// --color-secondary-dark   Darker variant of secondary
+// --color-accent           Accent/highlight color
+// --color-accent-light     Lighter variant of accent
+// --color-accent-dark      Darker variant of accent
+// --color-background       Main background color
+// --color-background-alt   Alternative background (cards, sections)
+// --color-surface          Surface color (elevated elements)
+// --color-text             Main text color
+// --color-text-muted       Secondary/muted text
+// --color-text-light       Light text (on dark backgrounds)
+// --color-border           Border color
+// --color-border-light     Light border color
+// --color-success          Success state color
+// --color-warning          Warning state color
+// --color-error            Error state color
+// --color-info             Info state color
+
+// Typography variables each theme can customize:
+// --font-primary           Primary font family
+// --font-secondary         Secondary/accent font family
+// --font-heading           Heading font family
+
+// Layout variables themes can customize:
+// --header-height          Header height
+// --border-radius-base     Base border radius
+// --shadow-base            Base shadow

@@ -1,0 +1,839 @@
+// ===========================================
+// AUSTIN THEME
+// Neon effects, bold animations, Keep Austin Weird vibes
+// ===========================================
+
+// Austin Theme Color Palette
+$austin-colors: (
+  // Primary - Burnt orange (UT Austin)
+  'primary': #bf5700,
+  'primary-light': #e87722,
+  'primary-dark': #8c4100,
+
+  // Secondary - Electric teal (neon signs)
+  'secondary': #00d4aa,
+  'secondary-light': #00f5c8,
+  'secondary-dark': #00a888,
+
+  // Accent - Hot pink (6th Street vibes)
+  'accent': #ff1493,
+  'accent-light': #ff69b4,
+  'accent-dark': #c71585,
+
+  // Backgrounds - Warm off-white
+  'background': #fffbf5,
+  'background-alt': #fff5eb,
+  'surface': #ffffff,
+
+  // Text
+  'text': #2d2d2d,
+  'text-muted': #666666,
+  'text-light': #ffffff,
+
+  // Borders
+  'border': #e8e0d8,
+  'border-light': #f5ede5,
+
+  // States
+  'success': #00d4aa,
+  'warning': #ff9500,
+  'error': #ff4444,
+  'info': #00b4d8
+);
+
+// Austin Theme Typography
+$austin-fonts: (
+  'primary': 'var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif',
+  'secondary': 'var(--font-bebas), Impact, sans-serif',
+  'heading': 'var(--font-bebas), Impact, sans-serif'
+);
+
+// Austin Theme Layout
+$austin-layout: (
+  'header-height': '70px',
+  'border-radius-base': '16px',
+  'shadow-base': '0 8px 30px rgba(191, 87, 0, 0.15)'
+);
+
+// Generate CSS Custom Properties
+html[data-theme="austin"] {
+  @each $name, $value in $austin-colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $austin-fonts {
+    --font-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $austin-layout {
+    --#{$name}: #{$value};
+  }
+}
+
+// Austin Theme Keyframe Animations
+@keyframes austin-bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(50px);
+  }
+  50% {
+    transform: scale(1.05) translateY(-10px);
+  }
+  70% {
+    transform: scale(0.95) translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes austin-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-100px) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(0);
+  }
+}
+
+@keyframes austin-neon-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 5px currentColor,
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 40px currentColor;
+  }
+  50% {
+    box-shadow:
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 40px currentColor,
+      0 0 80px currentColor;
+  }
+}
+
+@keyframes austin-neon-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+    text-shadow:
+      0 0 5px var(--color-accent),
+      0 0 10px var(--color-accent),
+      0 0 20px var(--color-accent),
+      0 0 40px var(--color-accent);
+  }
+  20%, 24%, 55% {
+    opacity: 0.8;
+    text-shadow: none;
+  }
+}
+
+@keyframes austin-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes austin-wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes austin-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+// Austin Theme Specific Styles
+html[data-theme="austin"] {
+  // Fun, energetic base
+  * {
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  // Colorful gradient header
+  .header {
+    background: linear-gradient(
+      135deg,
+      var(--color-surface) 0%,
+      rgba(255, 251, 245, 0.95) 100%
+    );
+    border-bottom: 4px solid;
+    border-image: linear-gradient(
+      90deg,
+      var(--color-primary),
+      var(--color-secondary),
+      var(--color-accent),
+      var(--color-primary)
+    ) 1;
+    animation: austin-gradient-shift 5s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  // Bold, playful buttons
+  .btn {
+    border-radius: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    &:hover {
+      transform: translateY(-4px) scale(1.05);
+
+      &::before {
+        width: 300%;
+        height: 300%;
+      }
+    }
+
+    &:active {
+      transform: translateY(-2px) scale(0.98);
+      animation: austin-pop 0.3s ease;
+    }
+
+    &--primary {
+      background: linear-gradient(
+        135deg,
+        var(--color-primary) 0%,
+        var(--color-primary-light) 100%
+      );
+      box-shadow: 0 4px 15px rgba(191, 87, 0, 0.4);
+
+      &:hover {
+        box-shadow:
+          0 8px 25px rgba(191, 87, 0, 0.5),
+          0 0 30px rgba(191, 87, 0, 0.3);
+      }
+    }
+
+    &--secondary {
+      background: linear-gradient(
+        135deg,
+        var(--color-secondary) 0%,
+        var(--color-secondary-light) 100%
+      );
+      color: var(--color-text);
+    }
+  }
+
+  // Bouncy cards with colorful accents
+  .card {
+    border-radius: 20px;
+    border: none;
+    background: var(--color-surface);
+    box-shadow: 0 8px 30px rgba(191, 87, 0, 0.1);
+    animation: austin-bounce-in 0.8s ease backwards;
+    position: relative;
+    overflow: hidden;
+
+    &:nth-child(1) { animation-delay: 0.1s; }
+    &:nth-child(2) { animation-delay: 0.25s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+
+    // Rainbow border on hover
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 3px;
+      background: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-secondary),
+        var(--color-accent),
+        var(--color-primary)
+      );
+      background-size: 300% 300%;
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      animation: austin-gradient-shift 3s ease infinite;
+    }
+
+    &:hover {
+      transform: translateY(-8px) rotate(1deg);
+      box-shadow:
+        0 20px 50px rgba(191, 87, 0, 0.2),
+        0 0 0 3px var(--color-primary);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  // Bold, fun section titles
+  .section-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    position: relative;
+    display: inline-block;
+    animation: austin-slide-in-left 0.8s ease backwards;
+
+    &::after {
+      content: '★';
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-accent);
+      font-size: 0.75em;
+      animation: austin-wiggle 1s ease-in-out infinite;
+    }
+  }
+
+  // Neon text effect
+  .neon-text {
+    animation: austin-neon-flicker 2s ease-in-out infinite;
+  }
+
+  // Gradient text
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      var(--color-primary),
+      var(--color-secondary),
+      var(--color-accent)
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: austin-gradient-shift 3s ease infinite;
+  }
+
+  // Fun link styling
+  a:not(.btn) {
+    position: relative;
+    font-weight: 600;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-accent)
+      );
+      transform: scaleX(0);
+      transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    &:hover {
+      color: var(--color-primary);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  // Playful section backgrounds
+  .section {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(
+        circle,
+        rgba(191, 87, 0, 0.1) 0%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      top: -50px;
+      right: -50px;
+      animation: austin-wiggle 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(
+        circle,
+        rgba(0, 212, 170, 0.1) 0%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      bottom: -30px;
+      left: -30px;
+      animation: austin-wiggle 3s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+  }
+
+  // Austin badge
+  .austin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary),
+      var(--color-secondary)
+    );
+    color: white;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    animation: austin-pop 0.5s ease backwards;
+
+    &:hover {
+      animation: austin-wiggle 0.5s ease;
+    }
+  }
+
+  // ===========================================
+  // AUSTIN THEME UNIQUE LAYOUTS
+  // ===========================================
+
+  // HEADER: Tilted logo, playful nav, thick rainbow border
+  .header {
+    border-bottom-width: 5px;
+
+    .header__logo {
+      transform: rotate(-2deg);
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: rotate(0deg) scale(1.05);
+      }
+    }
+
+    .header__nav ul li {
+      &:nth-child(odd) {
+        transform: translateY(-3px);
+      }
+      &:nth-child(even) {
+        transform: translateY(3px);
+      }
+    }
+
+    .header__actions .btn {
+      animation: austin-pop 0.6s ease backwards 0.5s;
+    }
+  }
+
+  // HERO: Bold collage-style with angled text
+  .hero {
+    min-height: 85vh;
+
+    &::after {
+      content: 'KEEP AUSTIN WEIRD';
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      letter-spacing: 0.2em;
+      color: var(--color-accent);
+      transform: rotate(5deg);
+      opacity: 0.8;
+      z-index: 3;
+      animation: austin-neon-flicker 3s ease-in-out infinite;
+
+      @media (max-width: 768px) {
+        display: none;
+      }
+    }
+  }
+
+  .heroContent {
+    position: relative;
+
+    &::before {
+      content: '★';
+      position: absolute;
+      top: -2rem;
+      right: 0;
+      font-size: 3rem;
+      color: var(--color-secondary);
+      animation: austin-wiggle 2s ease-in-out infinite;
+
+      @media (max-width: 768px) {
+        display: none;
+      }
+    }
+  }
+
+  .heroTitle {
+    animation: austin-slide-in-left 0.8s ease;
+    transform-origin: left;
+  }
+
+  .heroHighlight {
+    background: linear-gradient(
+      135deg,
+      var(--color-primary),
+      var(--color-secondary),
+      var(--color-accent)
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: austin-gradient-shift 3s ease infinite;
+  }
+
+  .heroCta {
+    .btn:first-child {
+      animation: austin-bounce-in 0.8s ease backwards 0.3s;
+    }
+    .btn:last-child {
+      animation: austin-bounce-in 0.8s ease backwards 0.5s;
+    }
+  }
+
+  // TOURS: Rotated, scattered cards
+  .grid--3 {
+    @media (min-width: 768px) {
+      gap: 2.5rem;
+    }
+  }
+
+  .card {
+    &:nth-child(1) {
+      @media (min-width: 768px) {
+        transform: rotate(-2deg);
+
+        &:hover {
+          transform: rotate(0deg) translateY(-8px) scale(1.02);
+        }
+      }
+    }
+
+    &:nth-child(2) {
+      @media (min-width: 768px) {
+        transform: rotate(1.5deg) translateY(1rem);
+
+        &:hover {
+          transform: rotate(0deg) translateY(-8px) scale(1.02);
+        }
+      }
+    }
+
+    &:nth-child(3) {
+      @media (min-width: 768px) {
+        transform: rotate(-1deg);
+
+        &:hover {
+          transform: rotate(0deg) translateY(-8px) scale(1.02);
+        }
+      }
+    }
+  }
+
+  // Price sticker badges on cards
+  .tourPrice {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+    transform: rotate(3deg);
+  }
+
+  // GALLERY: Polaroid-style scattered photos
+  .galleryGrid {
+    @media (min-width: 768px) {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+    }
+  }
+
+  .galleryItem {
+    background: white;
+    padding: 1rem;
+    padding-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+
+    @media (min-width: 768px) {
+      width: calc(50% - 4rem);
+      max-width: 280px;
+      aspect-ratio: auto;
+
+      img {
+        aspect-ratio: 1;
+      }
+    }
+
+    &:nth-child(1) {
+      @media (min-width: 768px) {
+        transform: rotate(-5deg);
+        z-index: 1;
+
+        &:hover {
+          transform: rotate(0deg) scale(1.05);
+          z-index: 10;
+        }
+      }
+    }
+
+    &:nth-child(2) {
+      @media (min-width: 768px) {
+        transform: rotate(3deg) translateY(-1rem);
+        z-index: 2;
+
+        &:hover {
+          transform: rotate(0deg) scale(1.05);
+          z-index: 10;
+        }
+      }
+    }
+
+    &:nth-child(3) {
+      @media (min-width: 768px) {
+        transform: rotate(-3deg) translateY(0.5rem);
+        z-index: 3;
+
+        &:hover {
+          transform: rotate(0deg) scale(1.05);
+          z-index: 10;
+        }
+      }
+    }
+
+    &:nth-child(4) {
+      @media (min-width: 768px) {
+        transform: rotate(4deg) translateY(-0.5rem);
+        z-index: 4;
+
+        &:hover {
+          transform: rotate(0deg) scale(1.05);
+          z-index: 10;
+        }
+      }
+    }
+
+    // Polaroid caption area
+    &::after {
+      content: '📍 Austin, TX';
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+    }
+  }
+
+  // FEATURES: Speech bubble callouts
+  .grid--4 {
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  .featureCard {
+    position: relative;
+    border-radius: 20px;
+    padding: 2rem;
+
+    // Speech bubble tail
+    &::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 0;
+      border: 15px solid transparent;
+    }
+
+    &:nth-child(1) {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+      color: white;
+
+      &::after {
+        border-top-color: var(--color-primary);
+        bottom: -25px;
+        left: 2rem;
+      }
+
+      .featureTitle, .featureDescription {
+        color: white;
+      }
+    }
+
+    &:nth-child(2) {
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-light));
+      color: var(--color-text);
+
+      &::after {
+        border-top-color: var(--color-secondary);
+        bottom: -25px;
+        right: 2rem;
+      }
+
+      .featureTitle {
+        color: var(--color-text);
+      }
+    }
+
+    &:nth-child(3) {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+      color: white;
+
+      &::after {
+        border-top-color: var(--color-accent);
+        bottom: -25px;
+        left: 2rem;
+      }
+
+      .featureTitle, .featureDescription {
+        color: white;
+      }
+    }
+
+    &:nth-child(4) {
+      background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+      color: white;
+
+      &::after {
+        border-top-color: #1a1a1a;
+        bottom: -25px;
+        right: 2rem;
+      }
+
+      .featureTitle {
+        color: var(--color-accent);
+      }
+
+      .featureDescription {
+        color: rgba(255, 255, 255, 0.9);
+      }
+    }
+  }
+
+  .featureTitle {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  // CTA: Neon sign aesthetic on dark background
+  .cta {
+    background: linear-gradient(
+      135deg,
+      #0a0a0a 0%,
+      #1a1a2e 50%,
+      #0a0a0a 100%
+    );
+    position: relative;
+    overflow: hidden;
+
+    // Starbursts
+    &::before,
+    &::after {
+      content: '✦';
+      position: absolute;
+      font-size: 2rem;
+      color: var(--color-accent);
+      opacity: 0.5;
+      animation: austin-wiggle 2s ease-in-out infinite;
+    }
+
+    &::before {
+      top: 2rem;
+      left: 10%;
+    }
+
+    &::after {
+      bottom: 2rem;
+      right: 10%;
+      animation-delay: 0.5s;
+    }
+  }
+
+  .ctaContent {
+    h2 {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+      text-shadow:
+        0 0 10px var(--color-accent),
+        0 0 20px var(--color-accent),
+        0 0 40px var(--color-accent);
+      animation: austin-neon-flicker 3s ease-in-out infinite;
+
+      @media (min-width: 768px) {
+        font-size: 4rem;
+      }
+    }
+
+    p {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .btn {
+      background: transparent;
+      border: 3px solid var(--color-secondary);
+      color: var(--color-secondary);
+      font-size: 1.125rem;
+      padding: 1.25rem 3rem;
+      box-shadow:
+        0 0 10px var(--color-secondary),
+        0 0 20px var(--color-secondary),
+        inset 0 0 10px rgba(0, 212, 170, 0.1);
+      animation: austin-neon-pulse 2s ease-in-out infinite;
+
+      &:hover {
+        background: var(--color-secondary);
+        color: var(--color-text);
+        box-shadow:
+          0 0 20px var(--color-secondary),
+          0 0 40px var(--color-secondary),
+          0 0 60px var(--color-secondary);
+      }
+    }
+  }
+}

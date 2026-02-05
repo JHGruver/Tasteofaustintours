@@ -1,0 +1,754 @@
+// ===========================================
+// LUXURY THEME
+// Parallax, elegant reveals, sophisticated animations
+// ===========================================
+
+// Luxury Theme Color Palette - Gold, Black, Cream
+$luxury-colors: (
+  // Primary - Rich gold
+  'primary': #b8860b,
+  'primary-light': #d4a84b,
+  'primary-dark': #8b6914,
+
+  // Secondary - Deep charcoal
+  'secondary': #1a1a1a,
+  'secondary-light': #2d2d2d,
+  'secondary-dark': #0a0a0a,
+
+  // Accent - Rose gold
+  'accent': #c9a961,
+  'accent-light': #e8d5a3,
+  'accent-dark': #9a7b3c,
+
+  // Backgrounds - Warm ivory
+  'background': #faf9f6,
+  'background-alt': #f5f3ef,
+  'surface': #ffffff,
+
+  // Text
+  'text': #1a1a1a,
+  'text-muted': #666666,
+  'text-light': #ffffff,
+
+  // Borders
+  'border': #e5e0d5,
+  'border-light': #f0ede6,
+
+  // States
+  'success': #2e5a35,
+  'warning': #b8860b,
+  'error': #8b2635,
+  'info': #2b4a6f
+);
+
+// Luxury Theme Typography - Elegant serif
+$luxury-fonts: (
+  'primary': 'var(--font-cormorant), Georgia, serif',
+  'secondary': 'var(--font-playfair), Georgia, serif',
+  'heading': 'var(--font-playfair), Georgia, serif'
+);
+
+// Luxury Theme Layout
+$luxury-layout: (
+  'header-height': '100px',
+  'border-radius-base': '0px',
+  'shadow-base': '0 2px 20px rgba(0, 0, 0, 0.06)'
+);
+
+// Generate CSS Custom Properties
+html[data-theme="luxury"] {
+  @each $name, $value in $luxury-colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $luxury-fonts {
+    --font-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $luxury-layout {
+    --#{$name}: #{$value};
+  }
+}
+
+// Luxury Theme Keyframe Animations
+@keyframes luxury-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes luxury-line-grow {
+  from { width: 0; }
+  to { width: 80px; }
+}
+
+@keyframes luxury-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes luxury-gold-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes luxury-letter-spacing {
+  from { letter-spacing: 0.3em; opacity: 0; }
+  to { letter-spacing: 0.15em; opacity: 1; }
+}
+
+// Luxury Theme Specific Styles
+html[data-theme="luxury"] {
+  // Elegant transitions
+  * {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // Sophisticated header with gold accent
+  .header {
+    background-color: var(--color-surface);
+    border-bottom: none;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-primary),
+        transparent
+      );
+      animation: luxury-line-grow 1s ease 0.5s forwards;
+    }
+  }
+
+  // Refined buttons with gold gradients
+  .btn {
+    border-radius: 0;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.8125rem;
+    padding: 1.25rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s ease;
+
+    &--primary {
+      background: linear-gradient(
+        135deg,
+        var(--color-primary) 0%,
+        var(--color-accent) 50%,
+        var(--color-primary) 100%
+      );
+      background-size: 200% auto;
+      border: none;
+
+      &:hover {
+        background-position: right center;
+        box-shadow: 0 10px 40px rgba(184, 134, 11, 0.3);
+        transform: translateY(-2px);
+      }
+    }
+
+    &--outline {
+      border: 1px solid var(--color-primary);
+      background: transparent;
+      color: var(--color-primary);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--color-primary);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.5s ease;
+        z-index: -1;
+      }
+
+      &:hover {
+        color: var(--color-text-light);
+
+        &::before {
+          transform: scaleX(1);
+          transform-origin: left;
+        }
+      }
+    }
+  }
+
+  // Elegant cards with reveal animation
+  .card {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background-color: var(--color-surface);
+    position: relative;
+    animation: luxury-reveal 0.8s ease backwards;
+    overflow: hidden;
+
+    &:nth-child(1) { animation-delay: 0.2s; }
+    &:nth-child(2) { animation-delay: 0.4s; }
+    &:nth-child(3) { animation-delay: 0.6s; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+
+    &:hover {
+      &::before {
+        transform: scaleX(1);
+      }
+    }
+
+    // Parallax effect on card images
+    img {
+      transition: transform 0.8s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  // Sophisticated section titles
+  .section-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    position: relative;
+    animation: luxury-letter-spacing 1s ease backwards;
+
+    &::before,
+    &::after {
+      content: '—';
+      color: var(--color-primary);
+      margin: 0 1rem;
+      opacity: 0;
+      animation: luxury-fade-in 0.5s ease 0.8s forwards;
+    }
+  }
+
+  // Gold shimmer text effect
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      var(--color-text) 0%,
+      var(--color-primary) 25%,
+      var(--color-accent) 50%,
+      var(--color-primary) 75%,
+      var(--color-text) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: luxury-gold-shimmer 4s linear infinite;
+  }
+
+  // Elegant dividers
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+
+    &::before,
+    &::after {
+      content: '';
+      width: 100px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--color-primary),
+        transparent
+      );
+    }
+
+    // Diamond center
+    &::after {
+      content: '◆';
+      width: auto;
+      height: auto;
+      background: none;
+      color: var(--color-primary);
+      font-size: 0.5rem;
+    }
+  }
+
+  // Parallax sections
+  .section {
+    position: relative;
+
+    &.parallax {
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+  }
+
+  // Elegant link styling
+  a:not(.btn) {
+    position: relative;
+    transition: color 0.3s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--color-primary);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+    }
+
+    &:hover {
+      color: var(--color-primary);
+
+      &::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+  }
+
+  // ===========================================
+  // LUXURY THEME UNIQUE LAYOUTS
+  // ===========================================
+
+  // HEADER: Stacked vertical layout
+  .header {
+    height: auto;
+    padding: 1.5rem 0;
+
+    .header__container {
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header__logo {
+      font-size: 1.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .header__nav {
+      order: 2;
+
+      ul {
+        gap: 0;
+
+        li {
+          position: relative;
+          padding: 0 1.5rem;
+
+          &:not(:last-child)::after {
+            content: '|';
+            position: absolute;
+            right: 0;
+            color: var(--color-border);
+            font-weight: 200;
+          }
+        }
+      }
+    }
+
+    .header__actions {
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+
+      @media (max-width: 768px) {
+        position: static;
+        transform: none;
+        order: 3;
+      }
+    }
+  }
+
+  // HERO: Full height with text band at bottom
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .heroOverlay {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.4) 40%,
+      rgba(0, 0, 0, 0.2) 100%
+    );
+  }
+
+  .heroContent {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 4rem 2rem;
+    text-align: left;
+
+    @media (min-width: 1024px) {
+      padding: 5rem 4rem;
+    }
+  }
+
+  .heroTitle {
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: luxury-letter-spacing 1.2s ease;
+
+    @media (min-width: 768px) {
+      font-size: 4rem;
+    }
+
+    @media (min-width: 1024px) {
+      font-size: 5rem;
+    }
+  }
+
+  .heroHighlight {
+    display: inline;
+    color: var(--color-primary);
+  }
+
+  .heroSubtitle {
+    max-width: 500px;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    animation: luxury-fade-in 1s ease 0.5s backwards;
+
+    @media (min-width: 768px) {
+      font-size: 1.125rem;
+    }
+  }
+
+  .heroCta {
+    width: auto;
+    margin-left: auto;
+
+    @media (max-width: 768px) {
+      width: 100%;
+      margin-top: 2rem;
+      justify-content: flex-start;
+    }
+
+    .btn--outline {
+      border-color: var(--color-text-light);
+      color: var(--color-text-light);
+
+      &:hover {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-text-light);
+      }
+    }
+  }
+
+  // TOURS: Alternating full-width rows (magazine style)
+  .tours {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .grid--3 {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .card {
+    @media (min-width: 768px) {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      gap: 0;
+      align-items: stretch;
+
+      &:nth-child(even) {
+        direction: rtl;
+
+        > * {
+          direction: ltr;
+        }
+      }
+    }
+
+    .card__content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem;
+
+      @media (min-width: 1024px) {
+        padding: 4rem;
+      }
+    }
+  }
+
+  .tourImageWrapper {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 300px;
+
+    @media (min-width: 768px) {
+      min-height: 400px;
+    }
+  }
+
+  .tourMeta {
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+
+  .tourPrice {
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+
+  // GALLERY: Hero image with row below
+  .galleryGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    @media (min-width: 768px) {
+      gap: 1.5rem;
+    }
+  }
+
+  .galleryItem {
+    border-radius: 0;
+
+    &:nth-child(1) {
+      aspect-ratio: 21/9;
+      width: 100%;
+    }
+
+    &:nth-child(2),
+    &:nth-child(3),
+    &:nth-child(4) {
+      display: none;
+
+      @media (min-width: 768px) {
+        display: block;
+      }
+    }
+  }
+
+  // Create row for remaining gallery items
+  .gallery .container {
+    .galleryGrid {
+      @media (min-width: 768px) {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+
+        &::after {
+          content: '';
+          display: flex;
+          grid-column: 1;
+          grid-row: 2;
+        }
+      }
+    }
+  }
+
+  // Workaround: Style gallery items in a row layout
+  .galleryItem:nth-child(n+2) {
+    @media (min-width: 768px) {
+      aspect-ratio: 4/3;
+    }
+  }
+
+  .gallery .galleryGrid {
+    @media (min-width: 768px) {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+
+      .galleryItem:nth-child(1) {
+        grid-column: 1;
+      }
+
+      // Create a sub-row effect with CSS grid
+      &::before {
+        content: '';
+        display: none;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1fr;
+
+      // Stack first image full width, rest in a row
+      .galleryItem:nth-child(1) {
+        margin-bottom: 1rem;
+      }
+
+      .galleryItem:nth-child(2),
+      .galleryItem:nth-child(3),
+      .galleryItem:nth-child(4) {
+        display: inline-block;
+        width: calc(33.333% - 1rem);
+        aspect-ratio: 4/3;
+        margin-right: 1rem;
+
+        &:last-child {
+          margin-right: 0;
+        }
+      }
+    }
+  }
+
+  // FEATURES: Single column with gold dividers
+  .features {
+    background-color: var(--color-surface);
+  }
+
+  .grid--4 {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .featureCard {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    text-align: left;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--color-primary);
+    animation: luxury-reveal 0.6s ease backwards;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:nth-child(1) { animation-delay: 0.1s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+    &:nth-child(4) { animation-delay: 0.4s; }
+  }
+
+  .featureTitle {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 400;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+  }
+
+  .featureDescription {
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 600px;
+  }
+
+  // CTA: 50/50 split layout
+  .cta {
+    background: var(--color-secondary);
+    padding: 0;
+  }
+
+  .cta .container {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .ctaContent {
+    max-width: 100%;
+    margin: 0;
+    text-align: left;
+
+    @media (min-width: 768px) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    h2 {
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    // Left side - simulated image area with gradient
+    &::before {
+      content: '';
+      display: none;
+
+      @media (min-width: 768px) {
+        display: block;
+        background: linear-gradient(
+          135deg,
+          var(--color-secondary-dark) 0%,
+          var(--color-secondary) 50%,
+          var(--color-primary-dark) 100%
+        );
+        min-height: 300px;
+      }
+    }
+  }
+
+  // Create text content area
+  .cta .ctaContent {
+    position: relative;
+
+    h2, p, .btn {
+      @media (min-width: 768px) {
+        grid-column: 2;
+        padding-left: 4rem;
+        padding-right: 4rem;
+      }
+    }
+
+    h2 {
+      padding-top: 4rem;
+    }
+
+    .btn {
+      padding-bottom: 4rem;
+      width: fit-content;
+    }
+  }
+}

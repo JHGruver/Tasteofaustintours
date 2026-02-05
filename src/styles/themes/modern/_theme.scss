@@ -1,0 +1,119 @@
+// ===========================================
+// MODERN THEME
+// Clean, minimal, contemporary design
+// ===========================================
+
+// Modern Theme Color Palette
+$modern-colors: (
+  // Primary - Warm terracotta/rust inspired by Austin sunsets
+  'primary': #c85a38,
+  'primary-light': #e07a5a,
+  'primary-dark': #a44528,
+
+  // Secondary - Warm slate/charcoal (distinct from Refresh teal)
+  'secondary': #4a5568,
+  'secondary-light': #718096,
+  'secondary-dark': #2d3748,
+
+  // Accent - Warm coral/peach (distinct from Refresh gold)
+  'accent': #ed8a63,
+  'accent-light': #f5b89a,
+  'accent-dark': #d4724b,
+
+  // Backgrounds - Clean white/gray
+  'background': #fafafa,
+  'background-alt': #f5f5f5,
+  'surface': #ffffff,
+
+  // Text
+  'text': #1a1a1a,
+  'text-muted': #6b6b6b,
+  'text-light': #ffffff,
+
+  // Borders
+  'border': #e0e0e0,
+  'border-light': #f0f0f0,
+
+  // States
+  'success': #2e7d32,
+  'warning': #ed6c02,
+  'error': #d32f2f,
+  'info': #0288d1
+);
+
+// Modern Theme Typography
+$modern-fonts: (
+  'primary': 'var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  'secondary': 'var(--font-playfair), Georgia, serif',
+  'heading': 'var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+);
+
+// Modern Theme Layout
+$modern-layout: (
+  'header-height': '80px',
+  'border-radius-base': '8px',
+  'shadow-base': '0 2px 8px rgba(0, 0, 0, 0.08)'
+);
+
+// Generate CSS Custom Properties
+html[data-theme="modern"] {
+  // Colors
+  @each $name, $value in $modern-colors {
+    --color-#{$name}: #{$value};
+  }
+
+  // Fonts
+  @each $name, $value in $modern-fonts {
+    --font-#{$name}: #{$value};
+  }
+
+  // Layout
+  @each $name, $value in $modern-layout {
+    --#{$name}: #{$value};
+  }
+}
+
+// Modern Theme Specific Styles
+html[data-theme="modern"] {
+  // Smooth, clean transitions
+  * {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  // Buttons have subtle rounded corners
+  .btn {
+    border-radius: 8px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: all 0.25s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  // Cards have soft shadows
+  .card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      transform: translateY(-4px);
+    }
+  }
+
+  // Headers are clean with subtle borders
+  .header {
+    border-bottom: 1px solid var(--color-border-light);
+    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+
+  // Section titles use the accent font
+  .section-title {
+    font-family: var(--font-secondary);
+    font-weight: 400;
+  }
+}

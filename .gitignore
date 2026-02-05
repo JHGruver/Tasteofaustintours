@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Reference screenshots
+Screenshot*.png
+
+# Original unoptimized images
+public/images/originals/
